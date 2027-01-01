@@ -41,9 +41,24 @@ article p{margin:12px 0}
 article blockquote{border-left:3px solid var(--green);padding:4px 16px;color:#fff;margin:18px 0;font-size:18px}
 .back{color:var(--green);cursor:pointer;background:none;border:none;font:inherit;margin-bottom:18px;padding:0}
 footer{color:var(--muted);text-align:center;font-size:13px;margin-top:40px}
+
+.topnav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;background:rgba(10,14,20,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.12)}
+.topnav .logo{color:#fff;font-weight:700;letter-spacing:.15em;text-decoration:none;font-size:18px}
+.topnav .links{display:flex;gap:20px}
+.topnav .links a{color:#e6edf3;text-decoration:none;font-size:14px}
+.topnav .links a:hover{color:#3fb950}
 </style>
 </head>
 <body>
+<nav class="topnav">
+<a class="logo" href="index.html">tao</a>
+<div class="links">
+<a href="index.html">首页</a>
+<a href="index.html#posts">文章</a>
+<a href="about.html">关于我</a>
+<a href="https://github.com/litao1992">GitHub</a>
+</div>
+</nav>
 <section class="hero">
 <h1>tao</h1>
 <p class="slogan">· 每天都是最好的自己 ·</p>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 工作台 · Muse 的算力浪费中心</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:linear-gradient(180deg,#0a1128,#101a3a 60%,#0d1530);color:#e8ecf8;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:rgba(10,17,40,.75);backdrop-filter:blur(10px)}
+nav .logo{font-weight:700;font-size:18px;color:#fff;text-decoration:none}
+nav .links a{color:#c9d4f2;text-decoration:none;margin-left:16px;font-size:14px}
+main{max-width:960px;margin:0 auto;padding:90px 16px 60px;text-align:center}
+h1{font-size:28px;margin-bottom:6px}
+.sub{color:#93a5d4;font-size:14px;margin-bottom:28px}
+.office{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.desk{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 12px;cursor:pointer;transition:.2s}
+.desk:hover{transform:translateY(-3px)}
+.desk .face{font-size:44px}
+.desk .name{font-weight:700;margin:8px 0 4px}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px}
+.on{background:rgba(46,204,113,.2);color:#2ecc71}
+.off{background:rgba(241,196,15,.18);color:#f1c40f}
+.screen{height:54px;margin:12px auto 4px;border-radius:8px;background:linear-gradient(135deg,#1b2a5e,#27408f);border:2px solid #33477f;position:relative;overflow:hidden}
+.screen::after{content:"";position:absolute;inset:8px;background:repeating-linear-gradient(180deg,rgba(120,180,255,.5) 0 3px,transparent 3px 9px);border-radius:4px}
+.desk.idle .screen{filter:grayscale(.8) brightness(.6)}
+.boss{grid-column:2;background:rgba(255,210,120,.1);border-color:rgba(255,210,120,.4)}
+.boss .face{font-size:64px}
+.btns{margin:26px 0}
+button{background:#27408f;color:#fff;border:0;padding:10px 22px;border-radius:99px;font-size:15px;margin:0 6px;cursor:pointer}
+button:active{opacity:.8}
+.note{color:#93a5d4;font-size:13px;margin-top:18px}
+@media(max-width:640px){.office{grid-template-columns:repeat(2,1fr)}.boss{grid-column:1/-1;order:-1}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="index.html">tao</a><div class="links"><a href="index.html">首页</a><a href="index.html#posts">文章</a><a href="kele.html">可乐</a><a href="workbench.html">AI工作台</a><a href="about.html">关于我</a></div></nav>
+<main>
+<h1>🌃 Muse 的算力浪费中心</h1>
+<p class="sub">tao 的 AI 工作台 · 点工位切换状态</p>
+<div class="office" id="office"></div>
+<div class="btns"><button onclick="setAll(true)">全部开工</button><button onclick="setAll(false)">全部摸鱼</button></div>
+<p class="note">每天都是最好的自己 · 由 Claire 值班总控</p>
+</main>
+<script>
+var agents=[
+ {name:"豆包",face:"👩‍💻",on:true},{name:"Codex",face:"👩‍🎤",on:true},{name:"WorkBuddy",face:"🧑‍💻",on:false},
+ {name:"Claude",face:"👩‍🏫",on:true},{name:"DeepSeek",face:"🐳",on:false},{name:"Antigravity",face:"🚀",on:false}
+];
+function render(){
+ var h='<div class="desk boss"><div class="face">🧸</div><div class="name">Claire · Muse 总控</div><span class="tag on">● 工作中</span><div class="screen"></div></div>';
+ agents.forEach(function(a,i){
+  h+='<div class="desk'+(a.on?'':' idle')+'" onclick="toggle('+i+')"><div class="face">'+a.face+'</div><div class="name">'+a.name+'</div><span class="tag '+(a.on?'on':'off')+'">● '+(a.on?'工作中':'空闲中')+'</span><div class="screen"></div></div>';
+ });
+ document.getElementById('office').innerHTML=h;
+}
+function toggle(i){agents[i].on=!agents[i].on;render()}
+function setAll(v){agents.forEach(function(a){a.on=v});render()}
+render();
+</script>
+</body>
+</html>
